@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>DISC 測試（公開版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+button, select, input:not([type="checkbox"],[type="radio"]) { min-height: 2.75rem;}
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));}
+</style>
+<style>
+:root{
+--bg:#eef2f4; --surface:#ffffff; --surface2:#f4f7f8; --ink:#17242c; --muted:#5b6d77;
+--line:#d8e1e6; --brand:#0f4c5c; --brand-ink:#ffffff; --accent:#e76f51;
+--d:#d64541; --i:#e9a13b; --s:#2a9d8f; --c:#3d6fb4;
+--shadow:0 18px 45px rgba(15,50,65,.12); --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#0d161c; --surface:#16222b; --surface2:#1b2a35; --ink:#eef4f7; --muted:#a7bcc7;
+--line:#2a3d49; --brand:#2a9d8f; --brand-ink:#06231f; --shadow:0 18px 45px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.3;margin:0}
+.hero{display:grid;grid-template-columns:1.25fr.75fr;gap:28px;align-items:center;padding:26px 0 30px}
+.kicker{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+@media (prefers-color-scheme: dark){.kicker{color:var(--s)}}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;margin:10px 0 14px}
+.lede{color:var(--muted);font-size:1.05rem;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;font-weight:500}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad div{border-radius:16px;padding:18px 16px;color:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.quad b{font-family:"Noto Serif TC",serif;font-size:1.9rem;line-height:1}
+.quad span{font-size:.9rem;font-weight:700}
+.q-d{background:var(--d)}.q-i{background:var(--i)}.q-s{background:var(--s)}.q-c{background:var(--c)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,4vw,34px)}
+.card h2{font-size:1.45rem;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+.reassure{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:24px}
+.reassure h3{font-size:1.08rem;margin-bottom:8px}
+.reassure p{margin:0 0 8px}
+.reassure p:last-child{margin-bottom:0;color:var(--muted);font-size:.94rem}
+label.f{display:block;font-weight:700;margin:18px 0 8px}
+label.f small{color:var(--muted);font-weight:400}
+input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit;font-size:1rem}
+input[type=text]:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.consent{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin-top:24px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.consent.box{flex:0 0 26px;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:900;color:transparent;margin-top:1px}
+.consent[aria-pressed=true]{border-color:var(--brand)}
+.consent[aria-pressed=true].box{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;padding:15px 26px;font:inherit;font-weight:900;font-size:1.02rem;cursor:pointer;background:var(--brand);color:var(--brand-ink);min-height:52px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.accent{background:var(--accent);color:#fff}
+.start{width:100%;margin-top:22px}
+.err{color:var(--d);font-weight:700;font-size:.92rem;min-height:1.4em;margin:10px 0 0}
+.note{color:var(--muted);font-size:.88rem;margin-top:18px}
+/* quiz */
+.hidden{display:none!important}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-bottom:8px}
+.progress-row.of{color:var(--muted);font-size:.9rem}
+.bar{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--s),var(--brand));border-radius:999px;transition:width.35s ease}
+.qtext{font-family:"Noto Serif TC",serif;font-size:clamp(1.25rem,4vw,1.6rem);font-weight:700;line-height:1.5;margin-bottom:22px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:17px 18px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface2);color:var(--ink);font:inherit;font-size:1.02rem;cursor:pointer;min-height:60px}
+.opt.letter{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:900}
+.opt:hover{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%, var(--surface))}
+.opt.sel.letter{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.quiz-nav{display:flex;justify-content:space-between;margin-top:24px;gap:12px}
+/* result */
+.result-head{text-align:center;padding:8px 0 4px}
+.type-badge{display:inline-grid;place-items:center;width:104px;height:104px;border-radius:28px;color:#fff;font-family:"Noto Serif TC",serif;font-size:2.6rem;font-weight:900;margin-bottom:14px}
+.result-head h2{font-size:clamp(1.6rem,5vw,2.2rem)}
+.tagline{color:var(--muted);font-size:1.05rem;margin:8px auto 0;max-width:560px}
+.who{margin-top:14px;font-weight:700}
+.who span{color:var(--muted);font-weight:400}
+.scores{margin:28px 0 6px;display:grid;gap:14px}
+.score-row{display:grid;grid-template-columns:118px 1fr 74px;align-items:center;gap:12px}
+.score-row.nm{font-weight:900}
+.score-row.nm small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.track{height:16px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;transition:width.7s ease}
+.score-row.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.panel{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h3{font-size:1.08rem;margin-bottom:10px}
+.panel ul{margin:0;padding-left:1.15em}
+.panel li{margin:5px 0}
+.panel p{margin:0}
+.combo{margin-top:14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.actions.btn{flex:1 1 200px}
+.codebox{margin-top:26px;border:1.5px dashed var(--line);border-radius:16px;padding:18px;background:var(--surface2)}
+.codebox h3{font-size:1.05rem;margin-bottom:6px}
+.codebox p{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:96px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.rel-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 16px}
+.rel-tabs button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:14px 8px;font:inherit;font-weight:900;cursor:pointer}
+.rel-tabs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.advice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.advice-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface)}
+.advice-card h4{margin:0 0 4px;font-size:1.05rem}
+.advice-card .bridge{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.advice-card ul{margin:0;padding-left:1.15em}
+.advice-card li{margin:4px 0}
+.phrase{margin-top:12px;background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.phrase b{color:var(--brand)}
+@media (prefers-color-scheme: dark){.phrase b{color:var(--s)}}
+.section-title{font-size:1.35rem;margin:34px 0 4px}
+.section-sub{color:var(--muted);margin:0;font-size:.95rem}
+@media (max-width:640px){.advice-grid{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:34px}
+@media (max-width:640px){
+.hero{grid-template-columns:1fr;gap:20px}
+.grid2{grid-template-columns:1fr}
+.score-row{grid-template-columns:92px 1fr 62px}
+.quad div{min-height:88px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ===== Intro / form ===== -->
+<section id="view-intro">
+<div class="hero">
+<div>
+<div class="kicker">DISC 行為風格測驗</div>
+<h1>你是哪一種<br>工作風格？</h1>
+<p class="lede">24 道情境題，憑直覺選出最像你的做法。完成後立即看到你的主要與次要類型、分數分布，以及專屬的溝通與工作建議。</p>
+<div class="meta"><span>⏱ 約 3–5 分鐘</span><span>📝 24 題</span><span>📄 可下載 PDF 報告</span></div>
+</div>
+<div class="quad" aria-hidden="true">
+<div class="q-d"><b>D</b><span>支配型 · 果斷行動</span></div>
+<div class="q-i"><b>I</b><span>影響型 · 熱情表達</span></div>
+<div class="q-s"><b>S</b><span>穩健型 · 耐心支持</span></div>
+<div class="q-c"><b>C</b><span>謹慎型 · 精確分析</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="reassure">
+<h3>🌿 先安心，這不是考試</h3>
+<p>這是一個認識自己溝通與工作風格的 DISC 測驗，<strong>沒有好壞、也沒有對錯</strong>——每一種風格都有自己的優勢。結果只是幫助你更了解自己，也讓彼此能用更舒服的方式溝通合作，放輕鬆憑直覺作答就好。</p>
+<p>選「所有人」填答，結果不會被保存；選「面試者」需要填寫姓名，完成後在結果頁按下「存檔」，結果才會送出保存。</p>
+</div>
+<h2>開始之前</h2>
+<p class="sub" id="intro-sub">所有人都可以直接開始，不需要填姓名。作答時請以「平常工作中的自己」為準，沒有對錯。</p>
+
+<label class="f">身分</label>
+<div class="seg" role="group" aria-label="身分">
+<button type="button" id="role-staff" aria-pressed="true">所有人</button>
+<button type="button" id="role-candidate" aria-pressed="false">面試者</button>
+</div>
+
+<div id="name-field" class="hidden">
+<label class="f" for="f-name">姓名</label>
+<input type="text" id="f-name" placeholder="請輸入姓名" autocomplete="name" maxlength="30">
+</div>
+
+<label class="f" for="f-dept"><span id="dept-label">部門</span> <small>（選填）</small></label>
+<input type="text" id="f-dept" placeholder="例：行銷部" maxlength="40">
+
+<button type="button" class="consent" id="consent" aria-pressed="false">
+<span class="box" aria-hidden="true">✓</span>
+<span id="consent-text">我了解 DISC 結果用於自我理解與團隊溝通參考，不會單獨作為錄取或考核決策依據。</span>
+</button>
+
+<p class="err" id="form-err" role="alert"></p>
+<button type="button" class="btn start" id="btn-start">開始測驗 →</button>
+<p class="note" id="intro-note">完成後可下載 PDF 報告留存。</p>
+</div>
+</section>
+
+<!-- ===== Quiz ===== -->
+<section id="view-quiz" class="hidden">
+<div class="card">
+<div class="progress-row"><span id="q-count">第 1 題</span><span class="of">共 24 題 · 選最像你的一項</span></div>
+<div class="bar"><i id="q-bar" style="width:4%"></i></div>
+<div class="qtext" id="q-text"></div>
+<div class="opts" id="q-opts"></div>
+<div class="quiz-nav">
+<button type="button" class="btn ghost" id="btn-back">← 上一題</button>
+<button type="button" class="btn hidden" id="btn-next">下一題 →</button>
+</div>
+</div>
+</section>
+
+<!-- ===== Result ===== -->
+<section id="view-result" class="hidden">
+<div class="card">
+<div class="result-head">
+<div class="type-badge" id="r-badge">D</div>
+<h2 id="r-title"></h2>
+<p class="tagline" id="r-tagline"></p>
+<p class="who" id="r-who"></p>
+</div>
+
+<div class="scores" id="r-scores"></div>
+
+      <h3 class="section-title">🌿 認識我自己</h3>
+      <p class="section-sub">先從自己的優勢出發，溫和地留意可以更上一層樓的地方。</p>
+      <div class="grid2">
+        <div class="panel"><h3>💪 我的優勢</h3><ul id="r-strengths"></ul></div>
+        <div class="panel"><h3>💬 我的溝通風格</h3><p id="r-comm"></p></div>
+        <div class="panel"><h3>🧭 適合我的工作方式</h3><p id="r-work"></p></div>
+        <div class="panel"><h3>🌱 溫和的成長提醒</h3><p id="r-growth"></p></div>
+      </div>
+      <div class="panel combo"><h3 id="r-combo-title"></h3><p id="r-combo"></p></div>
+
+      <h3 class="section-title">🤝 身份別應對建議</h3>
+      <p class="section-sub">以你的主要類型為中心：先選對方與你的關係，再找到對方的類型那一格，就能對照實際對象調整溝通與合作方式。</p>
+      <div class="rel-tabs" role="group" aria-label="對方身份">
+        <button type="button" data-rel="主管" aria-pressed="true">面對主管</button>
+        <button type="button" data-rel="同事" aria-pressed="false">面對同事</button>
+        <button type="button" data-rel="下屬" aria-pressed="false">面對下屬</button>
+      </div>
+      <div class="advice-grid" id="r-advice"></div>
+
+<div class="actions">
+<button type="button" class="btn hidden" id="btn-save">💾 存檔</button>
+<button type="button" class="btn accent" id="btn-pdf">📄 下載 PDF 報告</button>
+<button type="button" class="btn ghost" id="btn-copy-summary">複製結果摘要</button>
+<button type="button" class="btn ghost" id="btn-restart">重新測驗</button>
+</div>
+<p class="note hidden" id="save-status" role="status" aria-live="polite"></p>
+
+<div class="codebox">
+<h3>結果代碼（交回管理者彙總）</h3>
+<p>請將下方代碼複製傳給管理者，或直接繳交 PDF 報告，管理者即可將你的結果匯入後台彙總。</p>
+<div class="code" id="r-code"></div>
+<div class="actions" style="margin-top:14px">
+<button type="button" class="btn" id="btn-copy-code">複製結果代碼</button>
+</div>
+</div>
+</div>
+<footer>DISC 適合用於溝通理解與團隊合作參考，不建議單獨作為錄取或考核決策依據。</footer>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- Data ---------- */
+var TYPES = {
+D:{name:"支配型", en:"Dominance", color:"#d64541",
+tagline:"目標導向、果斷直接，喜歡挑戰與掌控局面，是天生的推動者。",
+strengths:["決策快速，敢於承擔責任","目標感強，執行力與企圖心高","願意面對不同意見，推動共識與行動","在挑戰中更能激發專注與動力"],
+comm:"說話直接、重視結論與成果，喜歡把事情說清楚、做決定。與人溝通時你習慣先講重點，也欣賞對方同樣俐落。",
+work:"適合有自主權、能快速決策、成果可量化的工作；明確的目標與適度的挑戰，最能激發你的行動力。",
+growth:"當節奏很快時，可以試著多留一點空間聆聽夥伴的想法與感受，先理解再回應——你的推動力加上這份耐心，領導會更完整、更得人心。"},
+I:{name:"影響型", en:"Influence", color:"#e9a13b",
+tagline:"熱情外向、善於表達，用感染力凝聚人心，是團隊的氣氛與創意來源。",
+strengths:["人際敏銳，容易建立信任與好感","表達生動，擅長說服與激勵他人","想法豐富，樂於嘗試新事物","樂觀積極，能帶動團隊士氣"],
+comm:"喜歡互動與肯定，重視感受與關係，擅長用故事和畫面感讓想法活起來，也樂於給夥伴即時回饋。",
+work:"適合需要與人互動、提案簡報、創意發想的工作；有舞台、有變化、能與人連結的環境，最能點亮你的熱情。",
+growth:"想法很多時，可以試著把熱情整理成清單與下一步行動，專注收尾、確實追蹤——你的感染力加上穩定落實，影響力會更持久。"},
+S:{name:"穩健型", en:"Steadiness", color:"#2a9d8f",
+tagline:"耐心可靠、重視和諧，是團隊中最值得信賴的安定力量。",
+strengths:["耐心細心，做事踏實可靠","善於傾聽，是同事信賴的夥伴","配合度高，重視團隊和諧","能長期穩定地把事情做到好"],
+comm:"溫和體貼，重視彼此理解，習慣給對方時間思考，也欣賞別人用溫和、清楚的方式說明想法與步驟。",
+work:"適合需要長期投入、服務支持、流程穩定的工作；有清楚的步驟與預期，表現最穩定出色。",
+growth:"你的意見同樣重要——當你有想法或需要支援時，試著提前、溫和地表達出來，夥伴會更了解如何與你配合，團隊也更完整。"},
+C:{name:"謹慎型", en:"Conscientiousness", color:"#3d6fb4",
+tagline:"邏輯清晰、追求精確，用專業與品質把事情做到最好。",
+strengths:["分析能力強，思考周全縝密","重視品質與標準，出錯率低","客觀理性，能發現盲點與風險","專業深入，是團隊的品質守門員"],
+comm:"重視事實、數據與邏輯，喜歡條理分明的說明，也欣賞對方準備好資料、給彼此充分的分析時間。",
+work:"適合需要分析、規劃、品管與專業深耕的工作；需要清楚的標準與足夠的思考時間。",
+growth:"追求品質是你的強項；當資訊已足夠時，可以試著為自己設定決策期限，容許適度彈性——你的專業會因此發揮更大、更及時的影響。"}
+};
+var COMBOS = {
+  DI:"行動派領袖：既有推動力又有感染力，擅長號召團隊一起衝刺目標，讓成果與氣氛同時到位。",
+  DC:"策略型推動者：目標明確又講究邏輯，決策兼具速度與品質，是讓人安心的領航者。",
+  DS:"穩健的推動者：能堅持目標又照顧團隊感受，是可靠又溫暖的執行核心。",
+  ID:"魅力型領袖：熱情有感染力，也敢於決策帶頭，總能把大家的能量凝聚起來。",
+  IS:"親和型協調者：人緣佳、善傾聽，是團隊中最受歡迎的潤滑劑與支持者。",
+  IC:"創意型分析者：想法豐富又能理性評估，提案兼具亮點與可行性。",
+  SD:"可靠的執行者：沉穩踏實，關鍵時刻能挺身而出，是團隊的定心丸。",
+  SI:"溫暖的支持者：耐心又熱情，最能凝聚團隊向心力，讓每個人都被照顧到。",
+  SC:"細膩的守護者：穩定又精確，是品質與流程的最佳守門員。",
+  CD:"專業型決策者：以數據與邏輯推動成果，標準高、執行強，令人敬重。",
+  CI:"理性溝通者：分析透徹又能清楚表達，是連結專業與人群的好橋樑。",
+  CS:"精確的穩定力量：做事有條理、值得信賴，長期維持高品質的產出。"
+};
+/* 24 questions; options keyed by type, display order rotates */
+var QUESTIONS = [
+{q:"接到一個全新專案時，你的第一反應是？",o:{D:"先定目標與期限，馬上開始推動",I:"找大家聊聊想法，激盪出有趣的做法",S:"先了解流程與分工，穩穩地一步步來",C:"先蒐集資料、分析風險，再規劃做法"}},
+{q:"開會時，你通常扮演什麼角色？",o:{D:"主導討論，推動大家做出決定",I:"活絡氣氛，提出創意想法",S:"傾聽各方意見，協調共識",C:"提出數據與疑點，確保結論正確"}},
+{q:"面對突如其來的變化，你會？",o:{D:"迅速調整策略，把變化當機會",I:"覺得新鮮有趣，樂於嘗試",S:"需要一點時間適應，希望有清楚說明",C:"先評估影響，確認新做法合理再配合"}},
+{q:"你最希望主管如何肯定你？",o:{D:"給我更大的挑戰與自主權",I:"公開讚美，讓大家知道我的貢獻",S:"私下真誠地感謝我的付出",C:"肯定我的專業與成果品質"}},
+{q:"團隊意見多元、需要整合時，你會？",o:{D:"快速做出決定，帶大家往前走",I:"用輕鬆氣氛拉近距離，找大家都喜歡的方案",S:"私下了解各方想法，慢慢協調",C:"回到事實與標準，用證據判斷"}},
+{q:"你做決定的方式通常是？",o:{D:"憑經驗與直覺，快速決定",I:"看大家的反應與感覺，順勢決定",S:"考慮對每個人的影響，謹慎決定",C:"蒐集完整資訊，分析後才決定"}},
+{q:"下列哪種工作環境最適合你？",o:{D:"節奏快、有競爭、能自己作主",I:"熱鬧互動、充滿變化與創意",S:"氣氛和諧、步調穩定、彼此支持",C:"安靜專注、標準清楚、重視專業"}},
+{q:"被交辦一件不熟悉的任務時，你會？",o:{D:"先接下來，邊做邊解決",I:"找人一起討論，集思廣益",S:"希望有人示範或給清楚步驟",C:"先研究相關資料，搞懂再動手"}},
+{q:"哪種工作氛圍最能讓你發揮？",o:{D:"節奏明快、能迅速做決定",I:"氣氛活絡、彼此欣賞鼓勵",S:"和諧友善、步調從容穩定",C:"嚴謹有序、標準清楚一致"}},
+{q:"與人溝通時，你最重視？",o:{D:"講重點、有效率",I:"有互動、氣氛好",S:"彼此理解、不傷和氣",C:"準確清楚、有憑有據"}},
+{q:"專案進度需要加速時，你會？",o:{D:"重新分配資源，全力趕上",I:"鼓舞士氣，找新方法突破",S:"默默多投入一些，陪團隊一起趕上",C:"分析進度狀況，修正計畫再執行"}},
+{q:"你認為自己最大的優點是？",o:{D:"果斷有魄力",I:"熱情有感染力",S:"耐心可靠",C:"細心精確"}},
+{q:"收到回饋建議時，你通常會？",o:{D:"直接討論，快速決定如何調整",I:"先感謝對方，也分享自己的想法",S:"虛心聆聽，慢慢消化並改進",C:"仔細分析內容，找出最合理的調整方式"}},
+{q:"規劃一場活動時，你會先想？",o:{D:"目標與成果是什麼，誰負責什麼",I:"怎麼讓大家玩得開心、印象深刻",S:"每個人的需求有沒有被照顧到",C:"流程、預算與備案是否完整"}},
+{q:"你喜歡的溝通方式是？",o:{D:"簡短直接，重點先行",I:"面對面聊，邊聊邊有火花",S:"溫和耐心，一對一慢慢談",C:"書面說明，條理分明"}},
+{q:"面對期限挑戰，你通常？",o:{D:"越壓越有鬥志，加速完成",I:"找人一起衝，互相打氣",S:"按自己的節奏穩穩完成",C:"排定優先順序，確保品質不打折"}},
+{q:"在團隊中，你最希望被看見的是？",o:{D:"我的領導與成果",I:"我的創意與人緣",S:"我的可靠與付出",C:"我的專業與細心"}},
+{q:"學習新技能時，你偏好？",o:{D:"直接實作，在挑戰中學",I:"跟大家一起學，互動練習",S:"循序漸進，有人陪練最好",C:"先讀懂原理與文件，再練習"}},
+{q:"同事向你求助時，你通常？",o:{D:"直接給解法，幫他快速解決",I:"熱情陪他聊，給他信心",S:"耐心陪他一步步處理",C:"幫他分析問題根源，找出正確做法"}},
+{q:"你對規則與流程的態度是？",o:{D:"規則是參考，達成目標最重要",I:"規則別太死板，彈性才有創意",S:"照流程走最安心，大家一致",C:"規則要有道理，且應確實執行"}},
+{q:"下列哪句話最像你？",o:{D:"「先做再說，邊做邊調整。」",I:"「大家一起來，一定很好玩！」",S:"「慢慢來，把事情做好最重要。」",C:"「先確認清楚，避免出錯。」"}},
+{q:"長期專案中，你最能貢獻的是？",o:{D:"推動進度、突破瓶頸",I:"維持士氣、對外溝通",S:"穩定執行、支援他人",C:"品質把關、風險控管"}},
+{q:"你希望別人如何形容你？",o:{D:"有魄力、能成事",I:"有魅力、好相處",S:"溫暖、值得信賴",C:"專業、值得敬重"}},
+{q:"假設可以自由選擇，你最想負責？",o:{D:"開拓新市場或新專案",I:"品牌活動與對外關係",S:"團隊營運與人員支持",C:"產品品質與數據分析"}}
+];
+var ORDERS = [["D","I","S","C"],["I","S","C","D"],["S","C","D","I"],["C","D","I","S"],
+["I","D","C","S"],["C","S","I","D"],["S","D","I","C"],["D","C","S","I"]];
+
+
+/* Identity-based advice: counterpart relation x counterpart type.
+   Result code carries primary/secondary/scores/answers, so the backend
+   can rebuild this exact same guidance from the imported code. */
+var BRIDGE = {
+  D:"發揮你的果斷與推動力",
+  I:"發揮你的熱情與連結力",
+  S:"發揮你的耐心與支持力",
+  C:"發揮你的精確與分析力"
+};
+var ADVICE = {
+ "主管":{
+  D:{points:["先講結論與預期成果，再補充必要的背景","提出 2–3 個方案選項，請主管做最後決定","用簡短的進度更新回報，讓主管掌握節奏"],
+     phrase:"「目標是月底前完成，我建議採用 A 方案，週五前交付，您看這樣可以嗎？」"},
+  I:{points:["先分享願景與亮點，讓主管看見事情的可能性","適時表達欣賞與感謝，維繫良好的互動","把想法整理成清楚的下一步，方便主管支持推動"],
+     phrase:"「這個想法如果做成，會讓客戶很有感！我先整理三個步驟，下週向您報告進度。」"},
+  S:{points:["提前溝通計畫與時程，給主管充分的思考時間","說明每個步驟與需要的支援，讓主管安心","穩定回報進度，有變化時及早溫和說明"],
+     phrase:"「我先把計畫與時程整理給您，您有空時再看，我們再一起確認下一步。」"},
+  C:{points:["準備數據、依據與比較分析，條理分明地呈現","用書面先提供資料，給主管充分的分析時間","確認品質標準與檢核方式，讓成果符合期待"],
+     phrase:"「我整理了三個方案的數據比較與風險評估，資料先傳給您，我們再約時間討論。」"}
+ },
+ "同事":{
+  D:{points:["直接約定目標、分工與期限，合作更有效率","尊重彼此的自主空間，聚焦成果交流","意見不同時回到目標本身，一起找最佳解法"],
+     phrase:"「我們先分工：你負責前段、我負責後段，週四前各自完成，再一起整合。」"},
+  I:{points:["熱情邀請參與，肯定對方的想法與貢獻","一起腦力激盪，讓創意互相激發","開心討論後，一起約定具體的下一步與時間"],
+     phrase:"「你的想法很有亮點！我們一起把它做成方案，你覺得第一步先做什麼好？」"},
+  S:{points:["耐心傾聽，先理解對方的想法與步調","有新計畫或變化時，提前溫和地說明","主動分擔與支援，建立彼此信賴的合作默契"],
+     phrase:"「下週流程會有些調整，我先跟你說明步驟，我們一起看看怎麼配合最順。」"},
+  C:{points:["提供完整資料與背景，方便對方深入思考","尊重對方的專業判斷，邀請他把關品質","約定檢核點，一起確認細節與標準"],
+     phrase:"「資料我整理好了，你先看看，週三我們再一起確認細節與標準。」"}
+ },
+ "下屬":{
+  D:{points:["給予明確目標與挑戰，同時保留自主發揮空間","以成果為導向回饋，肯定他的決斷與行動","適時授權重要任務，讓他展現領導潛力"],
+     phrase:"「這個專案交給你主導，目標是月底達成，你規劃好做法後跟我同步即可。」"},
+  I:{points:["公開肯定他的貢獻，給予表達與展現的舞台","陪他把豐富想法整理成可執行的步驟","用鼓勵與即時回饋，維持他的熱情與信心"],
+     phrase:"「你在簡報上的表現很亮眼！我們一起把這個想法排成步驟，下週就啟動。」"},
+  S:{points:["說明清楚的步驟與期待，讓他安心投入","提前溝通變化，給予適應與準備的時間","私下真誠鼓勵，肯定他穩定的付出"],
+     phrase:"「這件事的步驟我整理好了，你照這個節奏進行，有需要支援隨時跟我說。」"},
+  C:{points:["訂定清楚的品質標準與檢核方式","給予充分的思考時間，尊重他的專業分析","用具體事實回饋，肯定他的細心與精確"],
+     phrase:"「這份分析很完整，標準也抓得很準。下一階段你先評估，我再跟你確認。」"}
+ }
+};
+var currentRel = "主管";
+function renderAdvice(){
+  var primary = state.result.primary;
+  var box = $("r-advice"); box.innerHTML = "";
+  ["D","I","S","C"].forEach(function(t){
+    var a = ADVICE[currentRel][t];
+    var card = document.createElement("div"); card.className = "advice-card";
+    var same = t === primary ? "（與你同類型，節奏相近、容易共鳴）" : "";
+    card.innerHTML = '<h4 style="color:'+TYPES[t].color+'">'+currentRel+"是 "+t+" 型 · "+TYPES[t].name+same+"</h4>"+
+      '<p class="bridge">'+BRIDGE[primary]+"，同時配合對方的風格：</p><ul>"+
+      a.points.map(function(x){ return "<li>"+x+"</li>"; }).join("")+"</ul>"+
+      '<div class="phrase"><b>可以這樣說</b><br>'+a.phrase+"</div>";
+    box.appendChild(card);
+  });
+  document.querySelectorAll(".rel-tabs button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-rel")===currentRel ? "true":"false");
+  });
+}
+document.querySelectorAll(".rel-tabs button").forEach(function(b){
+  b.addEventListener("click", function(){ currentRel = b.getAttribute("data-rel"); renderAdvice(); });
+});
+
+/* ---------- State ---------- */
+var state = { name:"", role:"所有人", dept:"", consent:false, idx:0,
+answers:new Array(QUESTIONS.length).fill(null), result:null, saved:false};
+function displayName(){ return state.name || "所有人"; }
+var $ = function(id){ return document.getElementById(id);};
+
+/* ---------- Intro form ---------- */
+function setRole(role){
+state.role = role;
+var isCandidate = role === "面試者";
+$("role-staff").setAttribute("aria-pressed", isCandidate? "false":"true");
+$("role-candidate").setAttribute("aria-pressed", isCandidate? "true":"false");
+$("name-field").classList.toggle("hidden", !isCandidate);
+$("dept-label").textContent = isCandidate? "應徵職位":"部門";
+$("f-dept").placeholder = isCandidate? "例：產品經理":"例：行銷部";
+$("intro-sub").textContent = isCandidate
+? "請填寫姓名，結果會顯示在你的報告上，完成後可按「存檔」送出。作答時請以「平常工作中的自己」為準，沒有對錯。"
+: "所有人都可以直接開始，不需要填姓名。作答時請以「平常工作中的自己」為準，沒有對錯。";
+$("consent-text").textContent = isCandidate
+? "我了解測驗結果將提供管理者查看，用於團隊溝通與職務適配參考；DISC 不會單獨作為錄取或考核決策依據。"
+: "我了解 DISC 結果用於自我理解與團隊溝通參考，不會單獨作為錄取或考核決策依據。";
+$("intro-note").textContent = isCandidate
+? "完成後請按「存檔」送出結果，也可以下載 PDF 報告留存。"
+: "完成後可下載 PDF 報告留存。";
+$("form-err").textContent = "";
+if(isCandidate) $("f-name").focus();
+}
+$("role-staff").addEventListener("click", function(){ setRole("所有人");});
+$("role-candidate").addEventListener("click", function(){ setRole("面試者");});
+$("consent").addEventListener("click", function(){
+state.consent =!state.consent;
+this.setAttribute("aria-pressed", state.consent? "true":"false");
+});
+$("btn-start").addEventListener("click", function(){
+state.name = state.role === "面試者"? $("f-name").value.trim() : "";
+state.dept = $("f-dept").value.trim();
+var err = "";
+if(state.role === "面試者" && !state.name) err = "請先填寫姓名。";
+else if(!state.consent) err = state.role === "面試者"
+? "請先勾選確認，同意結果提供管理者查看。"
+: "請先勾選確認。";
+$("form-err").textContent = err;
+if(err) return;
+state.idx = 0; state.answers = new Array(QUESTIONS.length).fill(null);
+show("view-quiz"); renderQuestion();
+window.scrollTo({top:0});
+});
+function show(id){
+["view-intro","view-quiz","view-result"].forEach(function(v){
+$(v).classList.toggle("hidden", v!==id);
+});
+}
+
+/* ---------- Quiz ---------- */
+function renderQuestion(){
+var i = state.idx, q = QUESTIONS[i];
+$("q-count").textContent = "第 " + (i+1) + " 題";
+$("q-bar").style.width = Math.round((i)/QUESTIONS.length*100) + "%";
+$("q-text").textContent = q.q;
+var order = ORDERS[i % ORDERS.length];
+var box = $("q-opts"); box.innerHTML = "";
+order.forEach(function(t, k){
+var b = document.createElement("button");
+b.type = "button"; b.className = "opt" + (state.answers[i]===t? " sel":"");
+b.innerHTML = '<span class="letter">' + "ABCD"[k] + '</span><span></span>';
+b.lastChild.textContent = q.o[t];
+b.addEventListener("click", function(){ choose(t);});
+box.appendChild(b);
+});
+$("btn-back").style.visibility = i===0? "hidden":"visible";
+var has = state.answers[i]!== null;
+$("btn-next").classList.toggle("hidden",!has);
+$("btn-next").textContent = i===QUESTIONS.length-1? "看結果 ✓": "下一題 →";
+}
+function choose(t){
+state.answers[state.idx] = t;
+renderQuestion();
+}
+$("btn-back").addEventListener("click", function(){
+if(state.idx>0){ state.idx--; renderQuestion();}
+});
+$("btn-next").addEventListener("click", function(){
+if(state.answers[state.idx]===null) return;
+if(state.idx < QUESTIONS.length-1){ state.idx++; renderQuestion();}
+else finish();
+});
+
+/* ---------- Result ---------- */
+function finish(){
+var scores = {D:0,I:0,S:0,C:0};
+state.answers.forEach(function(a){ if(a) scores[a]++;});
+var sorted = ["D","I","S","C"].sort(function(a,b){ return scores[b]-scores[a];});
+var date = new Date();
+state.result = { scores:scores, primary:sorted[0], secondary:sorted[1],
+tied: scores[sorted[0]]===scores[sorted[1]], date:date};
+renderResult();
+show("view-result");
+window.scrollTo({top:0});
+}
+function pct(n){ return Math.round(n/QUESTIONS.length*100);}
+function dateStr(d){
+return d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0");
+}
+function resultCode(){
+var r = state.result;
+var payload = { v:1, name:state.name, role:state.role, dept:state.dept,
+date:dateStr(r.date), scores:r.scores, primary:r.primary, secondary:r.secondary,
+answers:state.answers.join("")};
+var bytes = new TextEncoder().encode(JSON.stringify(payload));
+var bin = ""; bytes.forEach(function(b){ bin += String.fromCharCode(b);});
+return "DISC1." + btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function renderResult(){
+var r = state.result, p = TYPES[r.primary], s = TYPES[r.secondary];
+var badge = $("r-badge");
+badge.textContent = r.primary + "/" + r.secondary;
+badge.style.background = p.color; badge.style.fontSize = "1.9rem";
+$("r-title").textContent = r.tied
+? "你是 " + r.primary + "／" + r.secondary + " 雙類型：" + p.name + " × " + s.name
+: "你是 " + r.primary + " 型：" + p.name + "（次要 " + r.secondary + " 型 " + s.name + "）";
+$("r-tagline").textContent = p.tagline;
+$("r-who").innerHTML = "";
+$("r-who").appendChild(document.createTextNode(displayName() + " "));
+var sp = document.createElement("span");
+sp.textContent = (state.name? "· " + state.role + " " : "") +
+(state.dept? "· " + state.dept + " " : "") + "· " + dateStr(r.date);
+$("r-who").appendChild(sp);
+state.saved = false;
+var saveBtn = $("btn-save");
+saveBtn.classList.toggle("hidden", state.role !== "面試者");
+saveBtn.disabled = false;
+saveBtn.textContent = "💾 存檔";
+$("save-status").classList.add("hidden");
+$("save-status").textContent = "";
+
+var box = $("r-scores"); box.innerHTML = "";
+["D","I","S","C"].forEach(function(t){
+var row = document.createElement("div"); row.className = "score-row";
+row.innerHTML = '<div class="nm" style="color:'+TYPES[t].color+'">'+t+' '+TYPES[t].name+
+'<small>'+TYPES[t].en+'</small></div>'+
+'<div class="track"><i style="background:'+TYPES[t].color+';width:0%"></i></div>'+
+'<div class="val">'+r.scores[t]+' 分 · '+pct(r.scores[t])+'%</div>';
+box.appendChild(row);
+requestAnimationFrame(function(){ requestAnimationFrame(function(){
+row.querySelector(".track i").style.width = pct(r.scores[t]) + "%";
+});});
+});
+
+var ul = $("r-strengths"); ul.innerHTML = "";
+p.strengths.forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li);});
+$("r-comm").textContent = p.comm;
+$("r-work").textContent = p.work;
+$("r-growth").textContent = p.growth;
+$("r-combo-title").textContent = "🔀 你的組合 " + r.primary + r.secondary;
+$("r-combo").textContent = COMBOS[r.primary + r.secondary] || "";
+$("r-code").textContent = resultCode();
+  currentRel = "主管"; renderAdvice();
+}
+$("btn-restart").addEventListener("click", function(){
+state.answers = new Array(QUESTIONS.length).fill(null); state.idx = 0;
+show("view-intro"); window.scrollTo({top:0});
+});
+
+/* ---------- Copy helpers ---------- */
+var toastTimer = null;
+function toast(msg){
+var t = $("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2600);
+}
+function copyText(text, okMsg){
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); toast(okMsg);}
+catch(e){ toast("複製失敗，請手動選取複製");}
+document.body.removeChild(ta);
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ toast(okMsg);}, fallback);
+} else fallback();
+}
+$("btn-copy-code").addEventListener("click", function(){
+copyText(resultCode(), "結果代碼已複製，請傳給管理者 ✓");
+});
+$("btn-copy-summary").addEventListener("click", function(){
+var r = state.result;
+var txt = "\n姓名：" + displayName() + "（" + state.role +
+(state.dept? "・" + state.dept: "") + "）\n日期：" + dateStr(r.date) +
+"\n主要類型：" + r.primary + " " + TYPES[r.primary].name +
+"／次要類型：" + r.secondary + " " + TYPES[r.secondary].name +
+"\n分數：D " + r.scores.D + "、I " + r.scores.I + "、S " + r.scores.S + "、C " + r.scores.C +
+"（共 24 題）\n結果代碼：" + resultCode();
+copyText(txt, "結果摘要已複製 ✓");
+});
+
+/* ---------- Save candidate result to a private Google Sheet ----------
+   The sheet itself stays locked (only the owner can open it). Writing goes
+   through a Google Apps Script Web App deployed from the owner's account:
+   "Execute as: Me" + "Who has access: Anyone", so visitors can append a row
+   but cannot read the sheet. One-time setup:
+   1. Create a Google Sheet (keep sharing restricted to yourself).
+   2. Extensions > Apps Script, paste the doPost below, deploy as Web App.
+   3. Paste the deployment URL (https://script.google.com/macros/s/.../exec)
+      into SHEET_SAVE_URL and republish this page.
+
+   function doPost(e) {
+     var lock = LockService.getScriptLock();
+     lock.waitLock(30000);
+     try {
+       var d = JSON.parse(e.postData.contents);
+       if (d.role !== '面試者' || !d.name) throw new Error('invalid');
+       var ss = SpreadsheetApp.getActiveSpreadsheet();
+       var sh = ss.getSheetByName('面試者結果') || ss.insertSheet('面試者結果');
+       if (sh.getLastRow() === 0) sh.appendRow(['存檔時間','姓名','應徵職位','測驗日期',
+         '主要類型','次要類型','D','I','S','C','作答','結果代碼']);
+       sh.appendRow([new Date(), d.name, d.dept, d.date, d.primary, d.secondary,
+         d.scores.D, d.scores.I, d.scores.S, d.scores.C, d.answers, d.code]);
+       return ContentService.createTextOutput(JSON.stringify({ok:true}))
+         .setMimeType(ContentService.MimeType.JSON);
+     } catch (err) {
+       return ContentService.createTextOutput(JSON.stringify({ok:false,error:String(err)}))
+         .setMimeType(ContentService.MimeType.JSON);
+     } finally { lock.releaseLock(); }
+   }
+*/
+var SHEET_SAVE_URL = "https://script.google.com/macros/s/AKfycbwXaPjdm5DqmxMsNQyjhEX9uS3zjYGr_mg10AwTcFbNgvo1GYomFQNhWaUFHYVyGgrwtQ/exec";
+$("btn-save").addEventListener("click", function(){
+  var btn = this, status = $("save-status"), r = state.result;
+  if(state.saved || !r) return;
+  status.classList.remove("hidden");
+  if(!SHEET_SAVE_URL){
+    status.textContent = "存檔尚未啟用：請先完成 Google 試算表串接設定（見頁面程式碼說明），或先複製下方結果代碼交給管理者。";
+    toast("存檔尚未啟用，請先複製結果代碼交給管理者");
+    return;
+  }
+  btn.disabled = true; btn.textContent = "存檔中…";
+  status.textContent = "正在存檔，請稍候…";
+  fetch(SHEET_SAVE_URL, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify({
+      name: state.name, role: state.role, dept: state.dept,
+      date: dateStr(r.date), primary: r.primary, secondary: r.secondary,
+      scores: r.scores, answers: state.answers.join(""), code: resultCode()
+    })
+  }).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(data){
+    if(!data || data.ok !== true) throw new Error((data && data.error) || "save failed");
+    state.saved = true;
+    btn.textContent = "✓ 已存檔";
+    status.textContent = "已存檔，謝謝你完成測驗。";
+    toast("存檔成功 ✓");
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "💾 存檔";
+    status.textContent = "存檔失敗，請檢查網路後再按一次；也可以複製下方結果代碼交給管理者。";
+    toast("存檔失敗，請再試一次");
+  });
+});
+
+/* ---------- PDF (self-contained: drawn on canvas, no external libs) ---------- */
+var PDF_W=1240, PDF_H=1754, PDF_M=110;
+var PDF_INK="#17242c", PDF_DIM="#5b6d77", PDF_BRAND="#0f4c5c";
+var PDF_SERIF='"Songti TC","Noto Serif TC","PMingLiU",serif';
+var PDF_SANS='"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+function pdfWrap(ctx,text,maxW){
+  var lines=[],line="";
+  String(text).split("").forEach(function(ch){
+    if(ctx.measureText(line+ch).width>maxW && line){lines.push(line);line=ch;}
+    else line+=ch;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function pdfPara(ctx,text,x,y,maxW,lh){
+  pdfWrap(ctx,text,maxW).forEach(function(l){ctx.fillText(l,x,y);y+=lh;});
+  return y;
+}
+function pdfRR(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+}
+function pdfPage(){
+  var c=document.createElement("canvas");c.width=PDF_W;c.height=PDF_H;
+  var ctx=c.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,PDF_W,PDF_H);
+  ["D","I","S","C"].forEach(function(t,i){
+    ctx.fillStyle=TYPES[t].color;ctx.fillRect(PDF_W/4*i,0,PDF_W/4,12);
+  });
+  ctx.textBaseline="alphabetic";
+  return {canvas:c,ctx:ctx};
+}
+function pdfSection(ctx,title,y,color){
+  ctx.fillStyle=color;ctx.fillRect(PDF_M,y-26,10,34);
+  ctx.fillStyle=PDF_INK;ctx.font="700 34px "+PDF_SANS;
+  ctx.fillText(title,PDF_M+28,y);
+  return y+58;
+}
+function pdfFooter(ctx,page,total){
+  ctx.fillStyle=PDF_DIM;ctx.font="24px "+PDF_SANS;
+  ctx.fillText("DISC 適合用於溝通理解與團隊合作參考，不建議單獨作為錄取或考核決策依據。",PDF_M,PDF_H-90);
+  var label="第 "+page+" / "+total+" 頁";
+  ctx.fillText(label,PDF_W-PDF_M-ctx.measureText(label).width,PDF_H-90);
+}
+function pdfPage1(total){
+  var r=state.result,p=TYPES[r.primary],s=TYPES[r.secondary];
+  var pg=pdfPage(),ctx=pg.ctx;
+  ctx.fillStyle=PDF_BRAND;ctx.fillRect(0,12,PDF_W,288);
+  ctx.fillStyle="#ffffff";ctx.font="700 58px "+PDF_SERIF;
+  ctx.fillText("DISC 行為風格測驗報告",PDF_M,135);
+  ctx.font="30px "+PDF_SANS;ctx.fillStyle="#cfe0e6";
+  var meta=[displayName(),state.name?state.role:"",state.dept,dateStr(r.date)].filter(Boolean).join("　·　");
+  pdfPara(ctx,meta,PDF_M,212,PDF_W-PDF_M*2,42);
+  var y=490;
+  ctx.fillStyle=p.color;ctx.font="700 175px "+PDF_SERIF;
+  ctx.fillText(r.primary+"/"+r.secondary,PDF_M,y);
+  ctx.fillStyle=PDF_INK;ctx.font="700 46px "+PDF_SANS;
+  ctx.fillText("主要類型 "+r.primary+" "+p.name+"（"+p.en+"）",PDF_M,y+88);
+  ctx.font="34px "+PDF_SANS;ctx.fillStyle=PDF_DIM;
+  y=pdfPara(ctx,p.tagline+" 次要類型為 "+r.secondary+" "+s.name+"。",PDF_M,y+152,PDF_W-PDF_M*2,50);
+  y+=44;
+  y=pdfSection(ctx,"分數分布（共 24 題）",y,p.color);
+  var barX=PDF_M+170,barW=PDF_W-PDF_M-barX-190;
+  ["D","I","S","C"].forEach(function(t){
+    ctx.fillStyle=TYPES[t].color;ctx.font="700 40px "+PDF_SERIF;
+    ctx.fillText(t,PDF_M,y+12);
+    ctx.font="28px "+PDF_SANS;ctx.fillStyle=PDF_INK;
+    ctx.fillText(TYPES[t].name,PDF_M+55,y+10);
+    ctx.fillStyle="#eef2f4";pdfRR(ctx,barX,y-24,barW,36,18);ctx.fill();
+    if(r.scores[t]>0){
+      ctx.fillStyle=TYPES[t].color;
+      pdfRR(ctx,barX,y-24,Math.max(36,barW*r.scores[t]/QUESTIONS.length),36,18);ctx.fill();
+    }
+    ctx.fillStyle=PDF_INK;ctx.font="700 32px "+PDF_SANS;
+    ctx.fillText(r.scores[t]+" 分 · "+pct(r.scores[t])+"%",barX+barW+24,y+10);
+    y+=80;
+  });
+  y+=26;
+  y=pdfSection(ctx,"你的組合 "+r.primary+r.secondary,y,p.color);
+  ctx.font="32px "+PDF_SANS;ctx.fillStyle=PDF_INK;
+  y=pdfPara(ctx,COMBOS[r.primary+r.secondary]||"",PDF_M,y,PDF_W-PDF_M*2,52);
+  y+=30;
+  y=pdfSection(ctx,"結果代碼（交回管理者彙總）",y,p.color);
+  ctx.font="22px ui-monospace,Menlo,monospace";ctx.fillStyle=PDF_DIM;
+  pdfPara(ctx,resultCode(),PDF_M,y,PDF_W-PDF_M*2,32);
+  pdfFooter(ctx,1,total);
+  return pg.canvas;
+}
+function pdfPage2(total){
+  var r=state.result,p=TYPES[r.primary];
+  var pg=pdfPage(),ctx=pg.ctx;
+  var y=150;
+  ctx.fillStyle=PDF_INK;ctx.font="700 46px "+PDF_SERIF;
+  ctx.fillText("認識我自己 · "+r.primary+" 型（"+p.name+"）",PDF_M,y);
+  y+=92;
+  y=pdfSection(ctx,"我的優勢",y,p.color);
+  ctx.font="32px "+PDF_SANS;
+  p.strengths.forEach(function(x){
+    ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(PDF_M+10,y-10,7,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=PDF_INK;
+    y=pdfPara(ctx,x,PDF_M+40,y,PDF_W-PDF_M*2-40,50)+8;
+  });
+  y+=34;
+  [["我的溝通風格",p.comm],["適合我的工作方式",p.work],["溫和的成長提醒",p.growth]].forEach(function(b){
+    y=pdfSection(ctx,b[0],y,p.color);
+    ctx.font="32px "+PDF_SANS;ctx.fillStyle=PDF_INK;
+    y=pdfPara(ctx,b[1],PDF_M,y,PDF_W-PDF_M*2,52)+44;
+  });
+  pdfFooter(ctx,2,total);
+  return pg.canvas;
+}
+function pdfAdvicePage(rel,page,total){
+  var r=state.result,p=TYPES[r.primary];
+  var pg=pdfPage(),ctx=pg.ctx;
+  var y=140;
+  ctx.fillStyle=PDF_INK;ctx.font="700 46px "+PDF_SERIF;
+  ctx.fillText("身份別應對建議 · 面對"+rel,PDF_M,y);
+  y+=58;
+  ctx.font="29px "+PDF_SANS;ctx.fillStyle=p.color;
+  y=pdfPara(ctx,BRIDGE[r.primary]+"，同時配合對方的風格，依對方類型對照使用。",PDF_M,y,PDF_W-PDF_M*2,44);
+  y+=26;
+  ["D","I","S","C"].forEach(function(t){
+    var a=ADVICE[rel][t];
+    ctx.fillStyle=TYPES[t].color;pdfRR(ctx,PDF_M,y-36,64,50,10);ctx.fill();
+    ctx.fillStyle="#ffffff";ctx.font="700 34px "+PDF_SERIF;
+    var tw=ctx.measureText(t).width;
+    ctx.fillText(t,PDF_M+(64-tw)/2,y+2);
+    ctx.fillStyle=PDF_INK;ctx.font="700 34px "+PDF_SANS;
+    var same=t===r.primary?"（與你同類型）":"";
+    ctx.fillText(rel+"是 "+t+" 型 · "+TYPES[t].name+same,PDF_M+84,y);
+    y+=48;
+    ctx.font="28px "+PDF_SANS;
+    a.points.forEach(function(pt){
+      ctx.fillStyle=TYPES[t].color;ctx.beginPath();ctx.arc(PDF_M+96,y-10,6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=PDF_INK;
+      y=pdfPara(ctx,pt,PDF_M+122,y,PDF_W-PDF_M*2-122,40)+4;
+    });
+    ctx.fillStyle=PDF_DIM;
+    y=pdfPara(ctx,"可以這樣說："+a.phrase,PDF_M+122,y+2,PDF_W-PDF_M*2-122,40);
+    y+=24;
+  });
+  pdfFooter(ctx,page,total);
+  return pg.canvas;
+}
+function buildPdfBlob(jpegs){
+  var enc=new TextEncoder(),chunks=[],offsets=[],length=0;
+  function push(d){var b=typeof d==="string"?enc.encode(d):d;chunks.push(b);length+=b.length;}
+  function obj(id,body){offsets[id]=length;push(id+" 0 obj\n");body();push("\nendobj\n");}
+  push("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n");
+  var pageIds=jpegs.map(function(_,i){return 3+i*3;});
+  obj(1,function(){push("<< /Type /Catalog /Pages 2 0 R >>");});
+  obj(2,function(){push("<< /Type /Pages /Kids ["+pageIds.map(function(id){return id+" 0 R";}).join(" ")+"] /Count "+jpegs.length+" >>");});
+  jpegs.forEach(function(jpeg,i){
+    var pageId=3+i*3,contentId=pageId+1,imageId=pageId+2;
+    obj(pageId,function(){push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im"+i+" "+imageId+" 0 R >> >> /Contents "+contentId+" 0 R >>");});
+    var stream="q 595 0 0 842 0 0 cm /Im"+i+" Do Q";
+    obj(contentId,function(){push("<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream");});
+    obj(imageId,function(){
+      push("<< /Type /XObject /Subtype /Image /Width "+PDF_W+" /Height "+PDF_H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpeg.length+" >>\nstream\n");
+      push(jpeg);push("\nendstream");
+    });
+  });
+  var xrefAt=length,count=3+jpegs.length*3;
+  push("xref\n0 "+count+"\n0000000000 65535 f \n");
+  for(var id=1;id<count;id++)push(String(offsets[id]||0).padStart(10,"0")+" 00000 n \n");
+  push("trailer\n<< /Size "+count+" /Root 1 0 R >>\nstartxref\n"+xrefAt+"\n%%EOF");
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function canvasJpeg(canvas){
+  return new Promise(function(resolve,reject){
+    canvas.toBlob(function(blob){
+      if(!blob){reject(new Error("canvas"));return;}
+      blob.arrayBuffer().then(function(buf){resolve(new Uint8Array(buf));},reject);
+    },"image/jpeg",0.92);
+  });
+}
+$("btn-pdf").addEventListener("click",function(){
+  var btn=this;
+  btn.disabled=true;btn.textContent="產生 PDF 中…";
+  var total=5;
+  var pages=[pdfPage1(total),pdfPage2(total),
+    pdfAdvicePage("主管",3,total),pdfAdvicePage("同事",4,total),pdfAdvicePage("下屬",5,total)];
+  Promise.all(pages.map(canvasJpeg)).then(function(jpegs){
+    var blob=buildPdfBlob(jpegs);
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;
+    a.download="DISC報告_"+displayName()+"_"+state.result.primary+state.result.secondary+".pdf";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    toast("PDF 已下載 ✓");
+  }).catch(function(){
+    toast("PDF 產生失敗，請改用複製結果代碼交回管理者");
+  }).then(function(){
+    btn.disabled=false;btn.textContent="📄 下載 PDF 報告";
+  });
+});
+</script>
+</body>
+</html>
